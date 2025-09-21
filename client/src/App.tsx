@@ -1,35 +1,50 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute'; // Our "middleware"
+import LoginPage from './pages/Login';
+import InvoicesPage from './pages/Invoices';
+import NotFoundPage from './pages/NotFoundPage';
+
+const GuestRoute = () => {
+  const token = localStorage.getItem('access_token');
+  // If the user has a token (is logged in), redirect them away from guest pages.
+  // Otherwise, show the guest page content (e.g., the Login form).
+  return token ? <Navigate to="/invoices" replace /> : <Outlet />;
+};
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1 className='text-3xl font-bold underline'>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Router>
+      <Routes>
+        {/* === Guest Routes === */}
+        {/* We use our inline GuestRoute component here. */}
+        {/* The logic is now self-contained within this file. */}
+        <Route element={<GuestRoute />}>
+          <Route path="/login" element={<LoginPage />} />
+        </Route>
+
+        {/* === Protected Routes === */}
+        {/* Only accessible to users who ARE logged in. */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/invoices" element={<InvoicesPage />} />
+        </Route>
+
+        {/* === Root Redirect === */}
+        <Route
+          path="/"
+          element={
+            localStorage.getItem('access_token') ? (
+              <Navigate to="/invoices" replace />
+            ) : (
+              <Navigate to="/login" replace />
+            )
+          }
+        />
+
+        {/* === Catch-All 404 Route === */}
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;
