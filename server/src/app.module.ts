@@ -6,7 +6,6 @@ import { InvoicesModule } from './invoices/invoices.module';
 
 @Module({
   imports: [
-    // Makes .env variables available throughout the app
     ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
     AuthModule,

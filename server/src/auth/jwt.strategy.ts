@@ -14,8 +14,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: any) {
-    // The payload is the decoded JWT.
-    // What we return here will be attached to the request object as req.user
     return { id: payload.sub, email: payload.email };
   }
 }

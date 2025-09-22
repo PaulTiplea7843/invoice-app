@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-import apiClient from '../api/axios';
-import type { Invoice } from '../types';
-import { Badge } from '@/components/ui/badge'; // Import Badge component
+import { useQuery } from "@tanstack/react-query";
+import apiClient from "../api/axios";
+import type { Invoice } from "../types";
+import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -9,21 +9,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/ui/table';
-import { Skeleton } from '@/components/ui/skeleton'; // For a nice loading effect
+} from "@/components/ui/table";
+import { Skeleton } from "@/components/ui/skeleton";
 
 type InvoiceListProps = {
   onInvoiceSelect: (invoiceId: string) => void;
 };
 
 const fetchInvoices = async (): Promise<Invoice[]> => {
-  const { data } = await apiClient.get('/api/invoices');
-  // Add a small delay to demonstrate the loading skeleton
-  await new Promise(resolve => setTimeout(resolve, 500));
+  const { data } = await apiClient.get("/api/invoices");
+  await new Promise((resolve) => setTimeout(resolve, 500));
   return data;
 };
 
-// A simple loading component to improve UX
 const TableSkeleton = () => (
   <div className="space-y-2">
     <Skeleton className="h-10 w-full" />
@@ -33,15 +31,23 @@ const TableSkeleton = () => (
   </div>
 );
 
-
 const InvoiceList = ({ onInvoiceSelect }: InvoiceListProps) => {
-  const { data: invoices, error, isLoading } = useQuery<Invoice[]>({
-    queryKey: ['invoices'],
+  const {
+    data: invoices,
+    error,
+    isLoading,
+  } = useQuery<Invoice[]>({
+    queryKey: ["invoices"],
     queryFn: fetchInvoices,
   });
 
   if (isLoading) return <TableSkeleton />;
-  if (error) return <div className="text-red-500 font-medium">An error occurred: {error.message}</div>;
+  if (error)
+    return (
+      <div className="text-red-500 font-medium">
+        An error occurred: {error.message}
+      </div>
+    );
 
   return (
     <div className="border rounded-md">
@@ -61,12 +67,24 @@ const InvoiceList = ({ onInvoiceSelect }: InvoiceListProps) => {
               onClick={() => onInvoiceSelect(invoice.id)}
               className="cursor-pointer hover:bg-muted/50 transition-colors"
             >
-              <TableCell className="font-medium">{invoice.vendor_name}</TableCell>
-              <TableCell className="text-right">${invoice.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}</TableCell>
-              <TableCell>{new Date(invoice.due_date).toLocaleDateString()}</TableCell>
+              <TableCell className="font-medium">
+                {invoice.vendor_name}
+              </TableCell>
+              <TableCell className="text-right">
+                $
+                {invoice.amount.toLocaleString(undefined, {
+                  minimumFractionDigits: 2,
+                })}
+              </TableCell>
+              <TableCell>
+                {new Date(invoice.due_date).toLocaleDateString()}
+              </TableCell>
               <TableCell className="text-center">
-                <Badge variant={invoice.paid ? 'default' : 'destructive'} className={invoice.paid ? 'bg-green-600' : ''}>
-                  {invoice.paid ? 'Paid' : 'Pending'}
+                <Badge
+                  variant={invoice.paid ? "default" : "destructive"}
+                  className={invoice.paid ? "bg-green-600" : ""}
+                >
+                  {invoice.paid ? "Paid" : "Pending"}
                 </Badge>
               </TableCell>
             </TableRow>

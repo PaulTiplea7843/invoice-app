@@ -5,7 +5,6 @@ import { PrismaService } from 'src/prisma/prisma.service';
 export class InvoicesService {
   constructor(private prisma: PrismaService) {}
 
-  // Fetches all invoices belonging to a specific user
   findAll(userId: number) {
     return this.prisma.invoice.findMany({
       where: { userId },
@@ -13,7 +12,6 @@ export class InvoicesService {
     });
   }
 
-  // Fetches a single invoice by its ID, ensuring it belongs to the requesting user
   async findOne(id: number, userId: number) {
     const invoice = await this.prisma.invoice.findFirst({
       where: {
@@ -23,7 +21,6 @@ export class InvoicesService {
     });
 
     if (!invoice) {
-      // Throw an exception if the invoice doesn't exist or doesn't belong to the user
       throw new NotFoundException(`Invoice with ID #${id} not found`);
     }
 

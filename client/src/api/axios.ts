@@ -1,27 +1,23 @@
-import axios from 'axios';
+import axios from "axios";
 
 const apiClient = axios.create({
-  baseURL: 'http://localhost:3001', 
+  baseURL: "http://localhost:3001",
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
 apiClient.interceptors.request.use(
   (config) => {
-    // Get the token from localStorage
-    const token = localStorage.getItem('access_token');
- 
+    const token = localStorage.getItem("access_token");
 
-    // If the token exists, add it to the Authorization header
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
 
-    return config; // Return the modified config
+    return config;
   },
   (error) => {
-    // Handle request errors
     return Promise.reject(error);
   }
 );

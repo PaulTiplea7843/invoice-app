@@ -1,4 +1,3 @@
-// prisma/seed.ts
 import { PrismaClient } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
 
@@ -7,12 +6,10 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('Start seeding ...');
 
-  // Hash password
   const saltRounds = 10;
   const password = 'password123';
   const hashedPassword = await bcrypt.hash(password, saltRounds);
 
-  // Create a demo user
   const user = await prisma.user.create({
     data: {
       email: 'user@example.com',
@@ -23,7 +20,6 @@ async function main() {
 
   console.log(`Created user with id: ${user.id}`);
 
-  // Create some demo invoices for the user
   await prisma.invoice.createMany({
     data: [
       {

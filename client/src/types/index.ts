@@ -1,8 +1,8 @@
 export interface Invoice {
-    id: string; // Or number, depending on your DB schema
+    id: string;
     vendor_name: string;
     amount: number;
-    due_date: string; // Dates often come as ISO strings
+    due_date: string; 
     description: string;
     paid: boolean;
   }
