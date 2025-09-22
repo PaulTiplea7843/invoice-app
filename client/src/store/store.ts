@@ -1,7 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit';
+import invoicesReducer  from './slices/invoicesSlice';
 
 export const store = configureStore({
-  reducer: (state = {}) => state,
+  reducer: {
+    invoices: invoicesReducer,
+  },
 });
 
 export type RootState = ReturnType<typeof store.getState>;
