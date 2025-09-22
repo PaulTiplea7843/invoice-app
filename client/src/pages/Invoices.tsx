@@ -5,6 +5,7 @@ import InvoiceDetailModal from "../components/InvoiceDetailModal";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LogOut } from "lucide-react";
+import Cookies from "js-cookie";
 
 const InvoicesPage = () => {
   const navigate = useNavigate();
@@ -13,7 +14,8 @@ const InvoicesPage = () => {
   );
 
   const handleLogout = () => {
-    localStorage.removeItem("access_token");
+    // remove cookie token
+    Cookies.remove("access_token"); 
     navigate("/login");
   };
 

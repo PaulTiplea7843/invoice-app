@@ -9,9 +9,11 @@ import ProtectedRoute from "./components/ProtectedRoute"; // Our "middleware"
 import LoginPage from "./pages/Login";
 import InvoicesPage from "./pages/Invoices";
 import NotFoundPage from "./pages/NotFoundPage";
+import Cookies from "js-cookie";
 
 const GuestRoute = () => {
-  const token = localStorage.getItem("access_token");
+  const token = Cookies.get("access_token");
+
   return token ? <Navigate to="/invoices" replace /> : <Outlet />;
 };
 
@@ -30,7 +32,7 @@ function App() {
         <Route
           path="/"
           element={
-            localStorage.getItem("access_token") ? (
+            Cookies.get("access_token") ? (
               <Navigate to="/invoices" replace />
             ) : (
               <Navigate to="/login" replace />

@@ -1,7 +1,8 @@
 import { Navigate, Outlet } from "react-router-dom";
+import Cookies from "js-cookie";
 
 const ProtectedRoute = () => {
-  const token = localStorage.getItem("access_token");
+  const token = Cookies.get("access_token");
 
   if (token) {
     return <Outlet />;
